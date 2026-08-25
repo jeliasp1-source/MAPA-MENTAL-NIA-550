@@ -1,0 +1,831 @@
+<title>Mapa NIA 550</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+ 
+<style>
+  /* ============ TOKENS ============ */
+  :root{
+    --paper:#EAECDE;
+    --paper-raised:#F6F7EE;
+    --paper-sunken:#DCDFCC;
+    --ink:#1D2620;
+    --ink-soft:#54604F;
+    --ink-faint:#8B937F;
+    --line:#C6CAB2;
+    --line-strong:#A7AC8D;
+    --accent:#2F6F5E;
+    --accent-contrast:#F6F7EE;
+    --shadow:rgba(29,38,32,.16);
+    --shadow-soft:rgba(29,38,32,.09);
+ 
+    --b1:#2F6F5E; /* alcance / verdigris */
+    --b2:#AD7620; /* objetivos / ochre */
+    --b3:#7A4F7E; /* definiciones / plum */
+    --b4:#3D6B93; /* riesgo / steel blue */
+    --b5:#A1483A; /* respuesta / rust */
+    --b6:#6E7A2E; /* cierre / olive */
+ 
+    --font-display:'Fraunces', Georgia, 'Times New Roman', serif;
+    --font-body:'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono:'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
+ 
+    --dur:.5s;
+    --ease: cubic-bezier(.22,.8,.28,1);
+  }
+ 
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#171C17;
+      --paper-raised:#212721;
+      --paper-sunken:#12150F;
+      --ink:#ECEEE3;
+      --ink-soft:#B4BBA8;
+      --ink-faint:#77806D;
+      --line:#333B2D;
+      --line-strong:#454F3B;
+      --accent:#72C0A6;
+      --accent-contrast:#12160F;
+      --shadow:rgba(0,0,0,.45);
+      --shadow-soft:rgba(0,0,0,.28);
+ 
+      --b1:#68BFA0;
+      --b2:#DBA24C;
+      --b3:#BB8ABF;
+      --b4:#7CB0DA;
+      --b5:#DA8977;
+      --b6:#A8BA5C;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#171C17;
+    --paper-raised:#212721;
+    --paper-sunken:#12150F;
+    --ink:#ECEEE3;
+    --ink-soft:#B4BBA8;
+    --ink-faint:#77806D;
+    --line:#333B2D;
+    --line-strong:#454F3B;
+    --accent:#72C0A6;
+    --accent-contrast:#12160F;
+    --shadow:rgba(0,0,0,.45);
+    --shadow-soft:rgba(0,0,0,.28);
+ 
+    --b1:#68BFA0;
+    --b2:#DBA24C;
+    --b3:#BB8ABF;
+    --b4:#7CB0DA;
+    --b5:#DA8977;
+    --b6:#A8BA5C;
+  }
+ 
+  @media (prefers-reduced-motion: reduce){
+    :root{ --dur:.01s; }
+  }
+ 
+  /* ============ BASE ============ */
+  *{ box-sizing:border-box; }
+  html,body{ height:100%; }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--font-body);
+    -webkit-font-smoothing:antialiased;
+  }
+  button, input{ font-family:inherit; }
+  :focus-visible{ outline:2px solid var(--accent); outline-offset:2px; border-radius:6px; }
+ 
+  .app{
+    position:relative;
+    height:100vh;
+    min-height:560px;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+  }
+ 
+  /* ============ TOPBAR ============ */
+  .topbar{
+    flex:0 0 auto;
+    display:flex;
+    align-items:center;
+    gap:18px;
+    flex-wrap:wrap;
+    padding:16px 22px;
+    border-bottom:1px solid var(--line);
+    background:var(--paper-raised);
+    z-index:5;
+  }
+  .brand{ display:flex; flex-direction:column; gap:2px; margin-right:auto; min-width:220px; }
+  .brand-title{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:22px;
+    letter-spacing:.01em;
+    line-height:1.1;
+    text-wrap:balance;
+  }
+  .brand-title em{
+    font-style:normal;
+    color:var(--accent);
+  }
+  .brand-sub{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    letter-spacing:.02em;
+  }
+ 
+  .toolset{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+ 
+  .search-wrap{ position:relative; }
+  .search-wrap input{
+    width:200px;
+    border:1px solid var(--line);
+    background:var(--paper);
+    color:var(--ink);
+    border-radius:999px;
+    padding:8px 14px 8px 32px;
+    font-size:13px;
+    transition:border-color .15s, width .2s;
+  }
+  .search-wrap input:focus{ width:230px; border-color:var(--accent); }
+  .search-wrap svg{
+    position:absolute; left:11px; top:50%; transform:translateY(-50%);
+    width:14px; height:14px; color:var(--ink-faint); pointer-events:none;
+  }
+ 
+  .btn{
+    display:inline-flex; align-items:center; gap:6px;
+    border:1px solid var(--line);
+    background:var(--paper);
+    color:var(--ink);
+    padding:8px 13px;
+    border-radius:999px;
+    font-size:12.5px;
+    font-weight:500;
+    letter-spacing:.01em;
+    cursor:pointer;
+    transition:background .15s, border-color .15s, color .15s, transform .1s;
+    white-space:nowrap;
+  }
+  .btn:hover{ border-color:var(--line-strong); background:var(--paper-sunken); }
+  .btn:active{ transform:scale(.96); }
+  .btn.primary{ background:var(--accent); border-color:var(--accent); color:var(--accent-contrast); }
+  .btn.primary:hover{ filter:brightness(1.06); }
+ 
+  .zoomgroup{
+    display:flex; align-items:center; border:1px solid var(--line); border-radius:999px; overflow:hidden;
+    background:var(--paper);
+  }
+  .zoomgroup button{
+    border:none; background:transparent; color:var(--ink); width:32px; height:32px;
+    font-size:15px; cursor:pointer; display:flex; align-items:center; justify-content:center;
+    transition:background .15s;
+  }
+  .zoomgroup button:hover{ background:var(--paper-sunken); }
+  .zoomgroup .divider{ width:1px; height:18px; background:var(--line); }
+ 
+  /* ============ CANVAS ============ */
+  .canvas-wrap{ position:relative; flex:1 1 auto; min-height:0; }
+ 
+  .grid-bg{
+    position:absolute; inset:0;
+    background-image: radial-gradient(circle, var(--line) 1px, transparent 1px);
+    background-size:26px 26px;
+    opacity:.45;
+    pointer-events:none;
+  }
+ 
+  .stage{
+    position:absolute; inset:0;
+    overflow:hidden;
+    cursor:grab;
+    touch-action:none;
+  }
+  .stage.dragging{ cursor:grabbing; }
+ 
+  .world{
+    position:absolute; left:50%; top:50%; width:0; height:0;
+    transform:translate(0px,0px) scale(1);
+    transform-origin:0 0;
+  }
+  .world.animated{ transition:transform var(--dur) var(--ease); }
+ 
+  .lines path{
+    fill:none;
+    stroke-linecap:round;
+  }
+  .rings circle{
+    fill:none;
+    stroke:var(--line);
+    stroke-dasharray:2 8;
+  }
+ 
+  .nodes-layer .node{
+    position:absolute; left:0; top:0;
+    transform-origin:center;
+    transition:transform var(--dur) var(--ease), opacity var(--dur) var(--ease), box-shadow .2s, border-color .2s;
+    cursor:pointer;
+    user-select:none;
+  }
+  .nodes-layer .node.no-anim{ transition:none !important; }
+  .nodes-layer .node.leaving{ opacity:0 !important; }
+ 
+  .node-inner{
+    display:flex; align-items:center; gap:7px;
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:9px 13px;
+    box-shadow:0 1px 2px var(--shadow-soft);
+    max-width:198px;
+  }
+  .node[data-depth="1"] .node-inner{
+    border-left:4px solid var(--nc, var(--accent));
+    max-width:224px;
+    padding:11px 15px;
+    font-weight:600;
+  }
+  .node[data-depth="2"] .node-inner{ max-width:184px; }
+  .node .node-dot{
+    width:7px; height:7px; border-radius:50%; flex:0 0 auto;
+    background:var(--nc, var(--accent));
+  }
+  .node[data-depth="1"] .node-dot{ display:none; }
+  .node-title{
+    font-size:13px; line-height:1.32; color:var(--ink);
+  }
+  .node[data-depth="1"] .node-title{ font-size:14.5px; font-family:var(--font-display); font-weight:600; }
+  .node-ref{
+    font-family:var(--font-mono); font-size:9.5px; color:var(--ink-faint);
+    position:absolute; top:-8px; right:8px;
+    background:var(--paper); border:1px solid var(--line); border-radius:6px;
+    padding:1px 5px;
+    white-space:nowrap;
+  }
+  .node-caret{
+    margin-left:auto; flex:0 0 auto; width:14px; height:14px; color:var(--ink-faint);
+    display:flex; align-items:center; justify-content:center;
+    transition:transform .3s var(--ease);
+  }
+  .node.expanded .node-caret{ transform:rotate(90deg); }
+ 
+  .node:hover .node-inner{ border-color:var(--nc, var(--line-strong)); box-shadow:0 3px 10px var(--shadow); }
+  .node.selected .node-inner{ border-color:var(--nc, var(--accent)); box-shadow:0 0 0 3px color-mix(in srgb, var(--nc, var(--accent)) 28%, transparent); }
+  .node.match .node-inner{ box-shadow:0 0 0 3px color-mix(in srgb, var(--nc, var(--accent)) 45%, transparent); }
+  .node.dim{ opacity:.28; }
+ 
+  .node.root .node-inner{
+    flex-direction:column; align-items:center; text-align:center; gap:4px;
+    width:158px; height:158px; border-radius:50%;
+    border:2px solid var(--accent);
+    box-shadow:0 0 0 6px color-mix(in srgb, var(--accent) 10%, transparent), 0 6px 18px var(--shadow);
+    padding:14px;
+  }
+  .node.root .node-title{
+    font-family:var(--font-display); font-weight:700; font-size:21px; color:var(--ink);
+  }
+  .node.root .node-sub{ font-size:11.5px; color:var(--ink-soft); letter-spacing:.02em; }
+  .node.root .node-tag{
+    margin-top:2px; font-family:var(--font-mono); font-size:9px; color:var(--accent);
+    letter-spacing:.04em; text-transform:uppercase;
+  }
+ 
+  /* ============ LEGEND ============ */
+  .legend{
+    position:absolute; left:18px; bottom:18px; z-index:4;
+    display:flex; flex-direction:column; gap:6px;
+    background:color-mix(in srgb, var(--paper-raised) 92%, transparent);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:10px 12px;
+    backdrop-filter:blur(6px);
+    max-width:198px;
+  }
+  .legend-title{ font-size:10px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:2px; }
+  .legend-item{
+    display:flex; align-items:center; gap:8px;
+    background:none; border:none; padding:3px 2px; border-radius:8px;
+    cursor:pointer; text-align:left; color:var(--ink);
+    font-size:12px;
+    transition:background .15s;
+  }
+  .legend-item:hover{ background:var(--paper-sunken); }
+  .legend-item .sw{ width:9px; height:9px; border-radius:50%; flex:0 0 auto; background:var(--c); }
+ 
+  /* ============ HINT ============ */
+  .hint{
+    position:absolute; right:18px; bottom:18px; z-index:4;
+    font-size:11.5px; color:var(--ink-soft);
+    background:color-mix(in srgb, var(--paper-raised) 92%, transparent);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:7px 14px;
+    transition:opacity .6s ease;
+  }
+  .hint.hidden{ opacity:0; pointer-events:none; }
+ 
+  /* ============ PANEL ============ */
+  .panel{
+    position:absolute; top:0; right:0; bottom:0;
+    width:340px;
+    max-width:88vw;
+    background:var(--paper-raised);
+    border-left:1px solid var(--line);
+    box-shadow:-8px 0 24px var(--shadow-soft);
+    transform:translateX(100%);
+    transition:transform var(--dur) var(--ease);
+    z-index:6;
+    display:flex; flex-direction:column;
+    padding:20px;
+    overflow-y:auto;
+  }
+  .panel.open{ transform:translateX(0); }
+  .panel-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+  .panel-chip{
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:10.5px; text-transform:uppercase; letter-spacing:.05em;
+    color:var(--ink-soft);
+    border:1px solid var(--line); border-radius:999px; padding:4px 10px;
+  }
+  .panel-chip .sw{ width:7px; height:7px; border-radius:50%; background:var(--c, var(--accent)); }
+  .panel-close{
+    border:none; background:var(--paper-sunken); color:var(--ink); width:26px; height:26px;
+    border-radius:50%; cursor:pointer; font-size:13px; display:flex; align-items:center; justify-content:center;
+  }
+  .panel-close:hover{ background:var(--line); }
+  .panel-title{ font-family:var(--font-display); font-size:22px; font-weight:600; margin:0 0 6px; text-wrap:balance; }
+  .panel-ref{ font-family:var(--font-mono); font-size:11.5px; color:var(--accent); margin-bottom:12px; }
+  .panel-body{ font-size:14.5px; line-height:1.62; color:var(--ink); margin:0; }
+  .panel-meta{ margin-top:16px; font-size:12px; color:var(--ink-soft); border-top:1px solid var(--line); padding-top:12px; }
+ 
+  /* ============ RESPONSIVE ============ */
+  @media (max-width:760px){
+    .topbar{ padding:12px 14px; gap:10px; }
+    .brand-title{ font-size:19px; }
+    .search-wrap input{ width:150px; }
+    .legend{ display:none; }
+    .panel{
+      top:auto; left:0; right:0; bottom:0; width:auto; max-width:none;
+      height:52vh; border-left:none; border-top:1px solid var(--line);
+      border-radius:18px 18px 0 0;
+      transform:translateY(100%);
+    }
+    .panel.open{ transform:translateY(0); }
+    .hint{ display:none; }
+  }
+</style>
+ 
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-title">NIA <em>550</em></div>
+      <div class="brand-sub">Partes vinculadas — mapa mental interactivo</div>
+    </div>
+    <div class="toolset">
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input id="search" type="text" placeholder="Buscar en la norma…" autocomplete="off">
+      </div>
+      <button class="btn" id="toggleAll">Expandir todo</button>
+      <div class="zoomgroup">
+        <button id="zoomOut" aria-label="Alejar">−</button>
+        <div class="divider"></div>
+        <button id="zoomIn" aria-label="Acercar">+</button>
+      </div>
+      <button class="btn primary" id="fitBtn">Ajustar vista</button>
+    </div>
+  </header>
+ 
+  <div class="canvas-wrap">
+    <div class="grid-bg"></div>
+    <div class="stage" id="stage">
+      <div class="world" id="world">
+        <svg class="rings" width="1" height="1" style="position:absolute;overflow:visible;left:0;top:0;"></svg>
+        <svg class="lines" width="1" height="1" style="position:absolute;overflow:visible;left:0;top:0;"></svg>
+        <div class="nodes-layer" id="nodesLayer"></div>
+      </div>
+    </div>
+ 
+    <div class="legend" id="legend">
+      <div class="legend-title">Ramas</div>
+    </div>
+ 
+    <div class="hint" id="hint">Clic en un nodo para explorar · arrastra el lienzo · rueda para zoom</div>
+ 
+    <aside class="panel" id="panel" aria-hidden="true">
+      <div class="panel-head">
+        <span class="panel-chip" id="panelChip"><span class="sw"></span><span id="panelChipText">Nodo</span></span>
+        <button class="panel-close" id="panelClose" aria-label="Cerrar">✕</button>
+      </div>
+      <h2 class="panel-title" id="panelTitle">—</h2>
+      <div class="panel-ref" id="panelRef"></div>
+      <p class="panel-body" id="panelBody"></p>
+      <div class="panel-meta" id="panelMeta"></div>
+    </aside>
+  </div>
+</div>
+ 
+<script>
+(function(){
+  "use strict";
+ 
+  /* ============ DATA ============ */
+  const DATA = {
+    title:"NIA 550", sub:"Partes vinculadas",
+    ref:"¶1–28 · vigente desde el 15-dic-2009",
+    detail:"Norma Internacional de Auditoría que regula las responsabilidades del auditor respecto a las relaciones y transacciones de una entidad con sus partes vinculadas. Se interpreta conjuntamente con la NIA 200 y desarrolla, para este tema, la aplicación de las NIA 315, 330 y 240.",
+    children:[
+      { key:'b1', title:"Alcance y naturaleza", ref:"¶1–8",
+        detail:"Por qué las partes vinculadas requieren atención especial del auditor, y cuándo entró en vigor la norma.",
+        children:[
+          {title:"Objeto de la norma", ref:"¶1", detail:"Trata las responsabilidades del auditor respecto a las relaciones y transacciones con partes vinculadas. Desarrolla, para este tema, la aplicación de la NIA 315 (Revisada), la NIA 330 y la NIA 240."},
+          {title:"Por qué implican mayor riesgo", ref:"¶2", detail:"Las partes vinculadas pueden operar mediante estructuras complejas, los sistemas de información pueden ser ineficaces para identificar sus transacciones, y estas pueden pactarse fuera de condiciones normales de mercado — incluso sin contraprestación."},
+          {title:"Responsabilidad del auditor", ref:"¶3–5", detail:"El auditor debe identificar, valorar y responder a los riesgos de incorrección material por contabilización o revelación inadecuada de relaciones, transacciones y saldos con partes vinculadas, conforme al marco de información financiera aplicable."},
+          {title:"Limitaciones inherentes", ref:"¶6–7", detail:"La dirección puede desconocer la existencia de todas las relaciones con partes vinculadas, y estas relaciones ofrecen más oportunidades de colusión, ocultamiento o manipulación — de ahí la importancia del escepticismo profesional."},
+          {title:"Fecha de vigencia", ref:"¶8", detail:"Esta NIA es aplicable a las auditorías de estados financieros correspondientes a periodos iniciados a partir del 15 de diciembre de 2009."}
+        ]
+      },
+      { key:'b2', title:"Objetivos del auditor", ref:"¶9",
+        detail:"Dos objetivos centrales frente a las partes vinculadas, exista o no un marco normativo específico sobre ellas.",
+        children:[
+          {title:"Conocimiento suficiente", ref:"¶9(a)", detail:"Obtener conocimiento suficiente de las relaciones y transacciones con partes vinculadas, exista o no un marco de información financiera que establezca requerimientos al respecto."},
+          {title:"Reconocer el riesgo de fraude", ref:"¶9(a)(i)", detail:"Reconocer los factores de riesgo de fraude debidos a partes vinculadas que sean relevantes para la identificación y valoración de riesgos de incorrección material por fraude, en aplicación de la NIA 240."},
+          {title:"Concluir sobre los estados financieros", ref:"¶9(a)(ii)", detail:"Concluir, según la evidencia obtenida, si los estados financieros logran la presentación fiel (marcos de imagen fiel) o no inducen a error (marcos de cumplimiento) en cuanto a estas relaciones y transacciones."},
+          {title:"Evidencia sobre la revelación", ref:"¶9(b)", detail:"Cuando el marco aplicable establece requerimientos sobre partes vinculadas, obtener evidencia de auditoría suficiente y adecuada de que se han identificado, contabilizado y revelado adecuadamente."}
+        ]
+      },
+      { key:'b3', title:"Definiciones clave", ref:"¶10",
+        detail:"Los términos que sostienen toda la norma: qué es una parte vinculada y qué es una transacción en condiciones de independencia mutua.",
+        children:[
+          {title:"Parte vinculada", ref:"¶10(b)", detail:"Una parte definida como tal por el marco aplicable o, en su defecto, quien ejerce control o influencia significativa sobre la entidad, la entidad sobre la que se ejerce ese control o influencia, u otra entidad bajo control común (por propiedad, familiares próximos, o dirección clave compartida)."},
+          {title:"Transacción en condiciones de independencia mutua", ref:"¶10(a)", detail:"Una transacción entre partes interesadas, no vinculadas, que actúan de forma independiente entre sí y persiguiendo cada una sus propios intereses."},
+          {title:"Excepción: control común estatal", ref:"¶10(b)", detail:"Las entidades bajo control común de un Estado (nacional, regional o local) no se consideran partes vinculadas entre sí, salvo que realicen transacciones significativas o compartan recursos de manera significativa."},
+          {title:"Influencia dominante", ref:"A6", detail:"En virtud de su capacidad de ejercer control o influencia significativa, una parte vinculada puede ejercer una influencia dominante sobre la entidad o su dirección — un comportamiento relevante para valorar el riesgo de fraude."}
+        ]
+      },
+      { key:'b4', title:"Conocimiento y valoración del riesgo", ref:"¶11–19",
+        detail:"Los procedimientos que el auditor ejecuta para entender las relaciones con partes vinculadas y determinar si dan lugar a riesgos significativos.",
+        children:[
+          {title:"Discusión del equipo del encargo", ref:"¶12", detail:"El equipo del encargo considera de forma específica la posibilidad de que existan incorrecciones materiales debidas a fraude o error derivadas de las relaciones y transacciones con partes vinculadas."},
+          {title:"Indagaciones ante la dirección", ref:"¶13", detail:"El auditor indaga sobre la identidad de las partes vinculadas y sus cambios, la naturaleza de las relaciones existentes, y si se han realizado transacciones con ellas — su tipo y objeto."},
+          {title:"Conocimiento de los controles", ref:"¶14", detail:"El auditor indaga sobre los controles que la dirección ha establecido para identificar, contabilizar y revelar relaciones y transacciones con partes vinculadas, y para autorizar y aprobar transacciones significativas, incluidas las ajenas al curso normal del negocio."},
+          {title:"Atención al revisar registros", ref:"¶15–16", detail:"Al inspeccionar registros y documentos —confirmaciones bancarias y legales, actas de juntas— el auditor mantiene especial atención a indicios de relaciones o transacciones no reveladas previamente por la dirección."},
+          {title:"Puesta en común con el equipo", ref:"¶17", detail:"El auditor comparte con el resto del equipo del encargo la información relevante que haya obtenido sobre las partes vinculadas a la entidad."},
+          {title:"Identificación de riesgos significativos", ref:"¶18–19", detail:"El auditor identifica y valora los riesgos de incorrección material asociados a las partes vinculadas; las transacciones significativas ajenas al curso normal del negocio se consideran, por definición, transacciones que dan lugar a riesgos significativos."}
+        ]
+      },
+      { key:'b5', title:"Respuesta a los riesgos", ref:"¶20–24",
+        detail:"Los procedimientos de auditoría sustantivos que responden a los riesgos valorados en relación con partes vinculadas.",
+        children:[
+          {title:"Partes o transacciones no reveladas", ref:"¶21–22", detail:"Si el auditor identifica partes vinculadas o transacciones significativas que la dirección no había identificado o revelado, comunica de inmediato al equipo, indaga por qué fallaron los controles, aplica procedimientos sustantivos adicionales y evalúa si la omisión pudo ser intencionada."},
+          {title:"Transacciones ajenas al curso normal", ref:"¶23", detail:"El auditor inspecciona los contratos o acuerdos subyacentes y evalúa si su fundamento empresarial sugiere fraude o apropiación indebida de activos, si sus condiciones son congruentes con las explicaciones de la dirección, y si fueron debidamente autorizadas y aprobadas."},
+          {title:"Condiciones de independencia mutua", ref:"¶24", detail:"Cuando la dirección afirma que una transacción con una parte vinculada se efectuó en condiciones equivalentes a las de una transacción independiente, el auditor obtiene evidencia de auditoría suficiente y adecuada sobre dicha afirmación."}
+        ]
+      },
+      { key:'b6', title:"Cierre de la auditoría", ref:"¶25–28",
+        detail:"Los pasos finales: evaluar la revelación, obtener manifestaciones, comunicar al gobierno de la entidad y documentar.",
+        children:[
+          {title:"Evaluación de la contabilización y revelación", ref:"¶25", detail:"Al formar su opinión, el auditor evalúa si las relaciones y transacciones identificadas se han contabilizado y revelado adecuadamente, y si sus efectos impiden la presentación fiel o inducen a error en los estados financieros."},
+          {title:"Manifestaciones escritas", ref:"¶26", detail:"Cuando el marco aplicable establece requerimientos sobre partes vinculadas, el auditor obtiene manifestaciones escritas de la dirección —y, cuando proceda, de los responsables del gobierno de la entidad— sobre la revelación completa y la correcta contabilización de las partes vinculadas."},
+          {title:"Comunicación con el gobierno de la entidad", ref:"¶27", detail:"Salvo que todos los responsables del gobierno de la entidad participen en su dirección, el auditor les comunica las cuestiones significativas surgidas durante la auditoría en relación con las partes vinculadas."},
+          {title:"Documentación", ref:"¶28", detail:"El auditor incluye en la documentación de auditoría los nombres de las partes vinculadas identificadas y la naturaleza de las relaciones con ellas."}
+        ]
+      }
+    ]
+  };
+ 
+  /* ============ BUILD TREE ============ */
+  let idc = 0;
+  function build(raw, parentRef, color){
+    const node = {
+      id:'n'+(idc++),
+      title:raw.title,
+      ref:raw.ref||'',
+      detail:raw.detail||'',
+      color: color || raw.key || null,
+      parentRef: parentRef || null,
+      children:[],
+      collapsed: parentRef===null ? false : true
+    };
+    if (raw.children && raw.children.length){
+      node.children = raw.children.map(c => build(c, node, node.color));
+    }
+    return node;
+  }
+  const root = build(DATA, null, null);
+  root.collapsed = false;
+ 
+  function allNodes(n, out){ out.push(n); n.children.forEach(c=>allNodes(c,out)); return out; }
+  const FLAT = allNodes(root, []);
+  const byId = {}; FLAT.forEach(n=>byId[n.id]=n);
+ 
+  /* ============ LEGEND ============ */
+  const legendEl = document.getElementById('legend');
+  root.children.forEach(b=>{
+    const btn = document.createElement('button');
+    btn.className='legend-item';
+    btn.innerHTML = `<span class="sw" style="--c:var(--${b.color})"></span><span>${b.title}</span>`;
+    btn.addEventListener('click', ()=>{
+      b.collapsed = false;
+      render();
+      selectNode(b);
+      requestAnimationFrame(fitView);
+    });
+    legendEl.appendChild(btn);
+  });
+ 
+  /* ============ LAYOUT ============ */
+  const RADII = [0, 300, 640, 940];
+  function leafCount(n){
+    if (n.collapsed || !n.children.length) return 1;
+    return n.children.reduce((s,c)=>s+leafCount(c),0) || 1;
+  }
+  function polar(angle, radius){
+    return [Math.cos(angle - Math.PI/2)*radius, Math.sin(angle - Math.PI/2)*radius];
+  }
+  function layout(){
+    const visible = [root];
+    const links = [];
+    root.x=0; root.y=0; root.angle=0; root.depth=0;
+    (function place(node, a0, a1, depth){
+      if (node.collapsed || !node.children.length) return;
+      const total = node.children.reduce((s,c)=>s+leafCount(c),0) || node.children.length;
+      let a = a0;
+      const radius = RADII[depth+1] || (RADII[RADII.length-1] + (depth+1-(RADII.length-1))*300);
+      node.children.forEach(c=>{
+        const span = (a1-a0) * (leafCount(c)/total);
+        const mid = a + span/2;
+        c.angle = mid; c.depth = depth+1; c.radius = radius;
+        const [x,y] = polar(mid, radius);
+        c.x = x; c.y = y;
+        visible.push(c);
+        links.push({parent:node, child:c});
+        place(c, a, a+span, depth+1);
+        a += span;
+      });
+    })(root, 0, Math.PI*2, 0);
+    return {visible, links};
+  }
+ 
+  /* ============ RENDER ============ */
+  const nodesLayer = document.getElementById('nodesLayer');
+  const linesSvg = document.querySelector('.lines');
+  const ringsSvg = document.querySelector('.rings');
+  const els = new Map();
+  let selectedId = null;
+  let firstRender = true;
+ 
+  // static rings
+  RADII.slice(1).forEach(r=>{
+    const c = document.createElementNS('http://www.w3.org/2000/svg','circle');
+    c.setAttribute('cx',0); c.setAttribute('cy',0); c.setAttribute('r', r);
+    c.setAttribute('stroke-width','1');
+    ringsSvg.appendChild(c);
+  });
+ 
+  function nodeTransform(x,y){ return `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`; }
+ 
+  function createEl(n){
+    const el = document.createElement('div');
+    el.className = 'node' + (n.parentRef===null ? ' root' : '');
+    el.dataset.id = n.id;
+    el.dataset.depth = n.depth;
+    el.tabIndex = 0;
+    el.setAttribute('role','button');
+    if (n.color) el.style.setProperty('--nc', `var(--${n.color})`);
+ 
+    if (n.parentRef===null){
+      el.innerHTML = `
+        <div class="node-inner">
+          <div class="node-title">${n.title}</div>
+          <div class="node-sub">${n.sub||DATA.sub}</div>
+          <div class="node-tag">Norma completa</div>
+        </div>`;
+    } else {
+      const hasKids = n.children.length>0;
+      el.innerHTML = `
+        <div class="node-inner">
+          ${n.ref ? `<span class="node-ref">${n.ref}</span>` : ''}
+          <span class="node-dot"></span>
+          <span class="node-title">${n.title}</span>
+          ${hasKids ? `<span class="node-caret">›</span>` : ''}
+        </div>`;
+    }
+ 
+    el.addEventListener('click', (e)=>{
+      e.stopPropagation();
+      onNodeActivate(n);
+    });
+    el.addEventListener('keydown', (e)=>{
+      if (e.key==='Enter' || e.key===' '){ e.preventDefault(); onNodeActivate(n); }
+    });
+    return el;
+  }
+ 
+  function onNodeActivate(n){
+    if (n.children.length){
+      n.collapsed = !n.collapsed;
+      render();
+      requestAnimationFrame(fitView);
+    }
+    selectNode(n);
+  }
+ 
+  function render(){
+    const {visible, links} = layout();
+    const visibleIds = new Set(visible.map(n=>n.id));
+ 
+    els.forEach((el,id)=>{
+      if (!visibleIds.has(id)){
+        el.classList.add('leaving');
+        setTimeout(()=>{ if(el.parentNode) el.parentNode.removeChild(el); }, 550);
+        els.delete(id);
+      }
+    });
+ 
+    visible.forEach(n=>{
+      let el = els.get(n.id);
+      if (!el){
+        el = createEl(n);
+        const spawn = n.parentRef ? {x:n.parentRef.x, y:n.parentRef.y} : {x:0,y:0};
+        el.classList.add('no-anim');
+        el.style.transform = nodeTransform(spawn.x, spawn.y);
+        nodesLayer.appendChild(el);
+        void el.offsetWidth;
+        el.classList.remove('no-anim');
+        els.set(n.id, el);
+      }
+      el.style.transform = nodeTransform(n.x, n.y);
+      el.classList.toggle('expanded', !n.collapsed && n.children.length>0);
+      el.classList.toggle('selected', n.id===selectedId);
+    });
+ 
+    renderLines(links);
+  }
+ 
+  function renderLines(links){
+    linesSvg.innerHTML = '';
+    links.forEach(({parent,child})=>{
+      const midAngle = parent.angle!=null ? (parent.angle*0.3 + child.angle*0.7) : child.angle;
+      const midRadius = ((parent.radius||0) + child.radius)/2;
+      const [cx,cy] = polar(midAngle, midRadius);
+      const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+      path.setAttribute('d', `M ${parent.x} ${parent.y} Q ${cx} ${cy} ${child.x} ${child.y}`);
+      path.setAttribute('stroke', `var(--${child.color || 'accent'})`);
+      path.setAttribute('stroke-opacity', child.depth===1 ? '0.55' : '0.35');
+      path.setAttribute('stroke-width', child.depth===1 ? '2' : '1.3');
+      linesSvg.appendChild(path);
+    });
+  }
+ 
+  /* ============ PANEL ============ */
+  const panel = document.getElementById('panel');
+  const panelChip = document.getElementById('panelChip');
+  const panelChipText = document.getElementById('panelChipText');
+  const panelTitle = document.getElementById('panelTitle');
+  const panelRef = document.getElementById('panelRef');
+  const panelBody = document.getElementById('panelBody');
+  const panelMeta = document.getElementById('panelMeta');
+  document.getElementById('panelClose').addEventListener('click', ()=>{
+    panel.classList.remove('open');
+    panel.setAttribute('aria-hidden','true');
+    selectedId = null;
+    render();
+  });
+ 
+  function selectNode(n){
+    selectedId = n.id;
+    panelChip.style.setProperty('--c', n.color ? `var(--${n.color})` : 'var(--accent)');
+    panelChipText.textContent = n.parentRef===null ? 'Norma' : (n.children.length ? 'Sección' : 'Requerimiento');
+    panelTitle.textContent = n.title;
+    panelRef.textContent = n.ref || '';
+    panelBody.textContent = n.detail || '';
+    panelMeta.textContent = n.children.length
+      ? `Contiene ${n.children.length} subtema${n.children.length>1?'s':''} — clic en el nodo para ${n.collapsed?'expandir':'contraer'}.`
+      : '';
+    panel.classList.add('open');
+    panel.setAttribute('aria-hidden','false');
+    render();
+  }
+ 
+  /* ============ EXPAND / COLLAPSE ALL ============ */
+  const toggleAllBtn = document.getElementById('toggleAll');
+  function anyCollapsed(){ return root.children.some(b=>b.collapsed); }
+  function syncToggleLabel(){ toggleAllBtn.textContent = anyCollapsed() ? 'Expandir todo' : 'Colapsar todo'; }
+  toggleAllBtn.addEventListener('click', ()=>{
+    const expand = anyCollapsed();
+    FLAT.forEach(n=>{ if (n.children.length) n.collapsed = !expand; });
+    root.collapsed = false;
+    render();
+    syncToggleLabel();
+    requestAnimationFrame(fitView);
+  });
+ 
+  /* ============ PAN / ZOOM ============ */
+  const stage = document.getElementById('stage');
+  const world = document.getElementById('world');
+  const hint = document.getElementById('hint');
+  let zoom = 1, panX = 0, panY = 0;
+  let dragging = false, dragStart=null, dismissedHint=false;
+ 
+  function applyTransform(animated){
+    world.classList.toggle('animated', !!animated);
+    world.style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`;
+  }
+ 
+  function dismissHint(){
+    if (dismissedHint) return;
+    dismissedHint = true;
+    hint.classList.add('hidden');
+  }
+ 
+  stage.addEventListener('pointerdown', (e)=>{
+    if (e.target.closest('.node')) return;
+    dragging = true;
+    stage.classList.add('dragging');
+    stage.setPointerCapture(e.pointerId);
+    dragStart = {x:e.clientX, y:e.clientY, panX, panY};
+  });
+  stage.addEventListener('pointermove', (e)=>{
+    if (!dragging) return;
+    panX = dragStart.panX + (e.clientX - dragStart.x);
+    panY = dragStart.panY + (e.clientY - dragStart.y);
+    applyTransform(false);
+  });
+  function endDrag(e){
+    if (!dragging) return;
+    dragging = false;
+    stage.classList.remove('dragging');
+    dismissHint();
+  }
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', endDrag);
+ 
+  stage.addEventListener('wheel', (e)=>{
+    e.preventDefault();
+    dismissHint();
+    const delta = -e.deltaY * 0.0016;
+    const newZoom = Math.min(2.2, Math.max(0.32, zoom * (1+delta)));
+    zoom = newZoom;
+    applyTransform(false);
+  }, {passive:false});
+ 
+  document.getElementById('zoomIn').addEventListener('click', ()=>{
+    zoom = Math.min(2.2, zoom*1.25); applyTransform(true); dismissHint();
+  });
+  document.getElementById('zoomOut').addEventListener('click', ()=>{
+    zoom = Math.max(0.32, zoom/1.25); applyTransform(true); dismissHint();
+  });
+ 
+  function fitView(){
+    const {visible} = layout();
+    let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
+    visible.forEach(n=>{
+      const pad = n.parentRef===null ? 100 : (n.depth===1 ? 130 : 110);
+      minX = Math.min(minX, n.x-pad); maxX = Math.max(maxX, n.x+pad);
+      minY = Math.min(minY, n.y-pad); maxY = Math.max(maxY, n.y+pad);
+    });
+    const bw = Math.max(1,maxX-minX), bh = Math.max(1,maxY-minY);
+    const availW = Math.max(200, stage.clientWidth - 60);
+    const availH = Math.max(200, stage.clientHeight - 60);
+    const z = Math.min(availW/bw, availH/bh, 1.35);
+    zoom = Math.max(0.32, z);
+    const cx = (minX+maxX)/2, cy = (minY+maxY)/2;
+    panX = -cx*zoom; panY = -cy*zoom;
+    applyTransform(true);
+  }
+  document.getElementById('fitBtn').addEventListener('click', ()=>{ fitView(); dismissHint(); });
+  window.addEventListener('resize', ()=>{ fitView(); });
+ 
+  /* ============ SEARCH ============ */
+  const searchInput = document.getElementById('search');
+  function normalize(s){ return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''); }
+  searchInput.addEventListener('input', ()=>{
+    const q = normalize(searchInput.value.trim());
+    if (!q){
+      FLAT.forEach(n=>{ const el=els.get(n.id); if(el){ el.classList.remove('dim','match'); } });
+      return;
+    }
+    const matches = FLAT.filter(n=> normalize(n.title+' '+n.detail).includes(q));
+    const matchIds = new Set(matches.map(m=>m.id));
+    matches.forEach(m=>{
+      let p = m.parentRef;
+      while(p){ p.collapsed = false; p = p.parentRef; }
+    });
+    render();
+    FLAT.forEach(n=>{
+      const el = els.get(n.id);
+      if (!el) return;
+      el.classList.toggle('match', matchIds.has(n.id));
+      el.classList.toggle('dim', !matchIds.has(n.id));
+    });
+    requestAnimationFrame(fitView);
+  });
+ 
+  /* ============ INIT ============ */
+  render();
+  syncToggleLabel();
+  requestAnimationFrame(()=>{ fitView(); });
+})();
+</script>
